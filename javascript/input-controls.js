@@ -60,7 +60,9 @@
     function eye(host, target, enabled, label) {
         let button = host.querySelector(":scope > .npc-eye");
         if (!enabled) {
+            button?.npcAbort?.abort();
             button?.remove();
+            target.classList.remove("npc-revealed");
             target.classList.remove("npc-concealed");
             return;
         }
@@ -75,11 +77,40 @@
             button.setAttribute("aria-label", button.title);
             button.setAttribute("aria-pressed", String(hidden));
         }
+        let revealing = false;
+        function reveal() {
+            if (!opts.npc_hold || !target.classList.contains("npc-concealed")) return;
+            revealing = true;
+            target.classList.add("npc-revealed");
+        }
+        function hide() {
+            if (!revealing) return;
+            revealing = false;
+            target.classList.remove("npc-revealed");
+        }
+        button.onpointerdown = e => {
+            if (e.button !== 0) return;
+            reveal();
+            if (revealing) button.setPointerCapture(e.pointerId);
+        };
+        button.onpointerup = button.onpointercancel = button.onlostpointercapture = button.onblur = hide;
+        button.onkeydown = e => {
+            if (opts.npc_hold && [" ", "Enter"].includes(e.key) && target.classList.contains("npc-concealed")) {
+                e.preventDefault();
+                reveal();
+            }
+        };
+        button.onkeyup = hide;
         button.onclick = e => {
+            if (opts.npc_hold && target.classList.contains("npc-concealed")) return;
             e.stopPropagation();
             target.classList.toggle("npc-concealed");
             update();
+            target.dispatchEvent(new Event("npc-eye-change"));
+
         };
+        button.npcAbort = new AbortController();
+        target.addEventListener("npc-eye-refresh", update, {signal: button.npcAbort?.signal});
         update();
         host.append(button);
     }
@@ -103,6 +134,7 @@
                 }
                 if (mode !== "Minimized") bar.dataset.restore = mode;
                 modes.dataset.npcMode = mode;
+                modes.dispatchEvent(new Event("npc-mode"));
                 modes.classList.toggle("npc-folded", mode === "Minimized");
                 toggle.setAttribute("aria-expanded", String(mode !== "Minimized"));
                 toggle.title = mode === "Minimized" ? "Expand input image" : "Minimize input image";

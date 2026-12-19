@@ -60,7 +60,17 @@
             else delete settings[name];
             try { localStorage.setItem(key, JSON.stringify(settings)); } catch { /* Session only. */ }
             apply();
+            gallery.dispatchEvent(new Event("npc-resized"));
         }
+        gallery.npcSize = {
+            read: () => ({ ...settings }),
+            restore(size) {
+                delete settings.height;
+                delete settings.width;
+                if (size?.width >= 35 && size.width <= 75) settings.width = Number(size.width);
+                change("height", size?.height >= 30 && size.height <= 95 ? Number(size.height) : null);
+            }
+        };
         height.oninput = () => change("height", height.valueAsNumber);
         width.oninput = () => change("width", width.valueAsNumber);
         menu.querySelector("button").onclick = () => {
