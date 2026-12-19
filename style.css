@@ -66,3 +66,76 @@ button.npc-resize:hover, button.npc-fold:hover, .npc-size button:hover {
 :is(#img2img_gallery, #txt2img_gallery).npc-height .image-button > img {
     object-fit: contain !important;
 }
+
+.npc-input-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    min-height: 32px;
+}
+.npc-input-bar select, button.npc-eye {
+    border-radius: 6px;
+    border: 1px solid var(--border-color-primary);
+    color: var(--body-text-color);
+    background: var(--background-fill-primary);
+    cursor: pointer;
+    font-size: 13px;
+    padding: 4px 7px;
+    min-height: 28px;
+}
+.npc-input-bar select { appearance: auto; width: auto; }
+.npc-fold::before { content: "▾"; margin-right: 7px; }
+.npc-fold[aria-expanded="false"]::before { content: "▸"; }
+button.npc-eye { display: grid; place-items: center; padding: 3px 5px; }
+.npc-eye[aria-pressed="false"] .npc-cross { display: none; }
+.npc-eye[aria-pressed="true"] .npc-cross { stroke: #e45454; stroke-width: 2.5; }
+:is(#img2img_gallery, #txt2img_gallery) > .npc-eye { position: absolute; top: 5px; left: 5px; z-index: 301; }
+:is(#img2img_gallery, #txt2img_gallery).npc-concealed :is(img, canvas, .image-button, .thumbnails, .grid-wrap, .livePreview),
+#mode_img2img.npc-concealed :is(.forge-image, canvas, #img_inpaint_base img, #img_inpaint_mask img) {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+#mode_img2img[data-npc-mode="Custom"] :is(.forge-container, #img_inpaint_base):not([style*="position: fixed"]) {
+    width: min(100%, var(--npc-x)) !important;
+    height: var(--npc-y) !important;
+    min-height: 0 !important;
+}
+#mode_img2img[data-npc-mode="Minimal"] :is(.forge-container, #img_inpaint_base):not([style*="position: fixed"]) {
+    height: 68px !important;
+    min-height: 0 !important;
+}
+#mode_img2img[data-npc-mode="Minimal"] :is([id^="img2img_copy_to_"], #img_inpaint_mask),
+#mode_img2img[data-npc-mode="Minimal"] .forge-container:not([style*="position: fixed"]) :is(.forge-toolbar, .forge-toolbar-static, [id^="uploadHint_"], .forge-scribble-indicator) {
+    display: none !important;
+}
+#mode_img2img[data-npc-mode="Minimal"] .forge-image-container {
+    background: var(--background-fill-secondary);
+    border: 1px dashed var(--border-color-primary);
+    border-radius: 6px;
+}
+#mode_img2img[data-npc-mode="Minimal"] .forge-image-container:not(:has(.forge-image[src]:not([src=""])))::after {
+    content: "Drop images here";
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    color: var(--body-text-color);
+    font-size: 14px;
+    pointer-events: none;
+}
+#mode_img2img.npc-folded > .tabitem:not(#img2img_batch_tab) * {
+    visibility: hidden !important;
+}
+#mode_img2img[data-npc-mode="Custom"] :is(.forge-toolbar, .forge-toolbar-static) {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: auto;
+}
+#mode_img2img[data-npc-mode="Minimal"] .forge-container:not([style*="position: fixed"]) .forge-drawing-canvas {
+    pointer-events: none;
+}
+#mode_img2img[data-npc-mode="Minimal"] #img_inpaint_base img {
+    height: 100% !important;
+    object-fit: contain;
+}

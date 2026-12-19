@@ -1,25 +1,6 @@
 (() => {
     "use strict";
 
-    function setupInput() {
-        const modes = gradioApp().querySelector("#mode_img2img");
-        if (!modes || modes.previousElementSibling?.classList.contains("npc-fold")) return;
-
-        // Forge indexes buttons inside the tabs to determine the submission mode.
-        const toggle = document.createElement("button");
-        toggle.type = "button";
-        toggle.className = "npc-fold";
-        toggle.setAttribute("aria-controls", modes.id);
-        function expand(open) {
-            modes.classList.toggle("npc-folded", !open);
-            toggle.setAttribute("aria-expanded", String(open));
-            toggle.textContent = open ? "▾  Minimize input image" : "▸  Show input image";
-        }
-        expand(true);
-        toggle.onclick = () => expand(modes.classList.contains("npc-folded"));
-        modes.before(toggle);
-    }
-
     function setupGallery(id) {
         const root = gradioApp();
         const gallery = root.querySelector("#" + id + "_gallery");
@@ -134,7 +115,6 @@
     }
 
     function initialize() {
-        setupInput();
         for (const id of ["img2img", "txt2img"]) setupGallery(id);
     }
     onUiLoaded(initialize);
