@@ -1,0 +1,68 @@
+#mode_img2img.npc-folded > .tabitem:not(#img2img_batch_tab) {
+    position: absolute !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    width: 100%;
+    clip-path: inset(100%);
+}
+#mode_img2img.npc-folded { position: relative; overflow: hidden; min-height: 0; }
+button.npc-fold, .npc-size button {
+    background: var(--button-secondary-background-fill);
+    color: var(--button-secondary-text-color);
+    border: 1px solid var(--border-color-primary);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+}
+button.npc-fold { align-self: flex-start; flex: none; }
+button.npc-resize {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    color: var(--body-text-color);
+    cursor: pointer;
+}
+button.npc-resize:hover, button.npc-fold:hover, .npc-size button:hover {
+    background: var(--background-fill-secondary);
+    color: var(--color-accent);
+}
+.npc-size[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    box-sizing: border-box;
+    width: min(260px, 95vw);
+    max-height: 95dvh;
+    overflow: auto;
+    background: var(--background-fill-primary);
+    color: var(--body-text-color);
+    padding: 14px;
+    border: 1px solid var(--border-color-primary);
+    border-radius: 10px;
+    box-shadow: 0 6px 24px #0003;
+    font-size: 14px;
+}
+.npc-size[popover]:popover-open { display: grid; gap: 12px; }
+.npc-size > div, .npc-size label {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 5px;
+}
+.npc-size input { grid-column: 1 / -1; width: 100%; accent-color: var(--color-accent); }
+.npc-size small { color: var(--body-text-color-subdued); }
+.resize-handle-row.npc-wide {
+    grid-template-columns: max(520px, var(--npc-left)) 16px minmax(0, 1fr) !important;
+}
+:is(#img2img_gallery, #txt2img_gallery).npc-height,
+:is(#img2img_gallery, #txt2img_gallery).npc-height > :is(.grid-wrap, .preview) {
+    height: max(220px, var(--npc-height)) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+}
+:is(#img2img_gallery, #txt2img_gallery).npc-height .image-button > img {
+    object-fit: contain !important;
+}
