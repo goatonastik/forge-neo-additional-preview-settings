@@ -270,9 +270,14 @@ button.npc-more[hidden], .npc-tools[popover]:not(:popover-open), .npc-badge:empt
 .npc-output-dim { bottom: 6px; left: 6px; }
 #mode_img2img:not(.npc-folded):hover > .npc-input-dim,
 [data-npc-output]:hover > .npc-output-dim { opacity: 1; }
-#mode_img2img { container-type: inline-size; }
-@container (max-width: 680px) {
-    #mode_img2img > .tab-nav button { padding-inline: 6px; }
+/* Keep containment off the fullscreen canvas's ancestors. The tab bar
+   excludes the 48px toolbar, or 72px with the visibility button. */
+#mode_img2img > .tab-nav { container: npc-tabs / inline-size; }
+@container npc-tabs (max-width: 632px) {
+    #mode_img2img:not(:has(.npc-input-bar .npc-eye)) > .tab-nav button { padding-inline: 6px; }
+}
+@container npc-tabs (max-width: 608px) {
+    #mode_img2img:has(.npc-input-bar .npc-eye) > .tab-nav button { padding-inline: 6px; }
 }
 .npc-input-bar label { overflow: hidden; }
 .npc-input-bar label select { min-width: 0; padding: 0; }

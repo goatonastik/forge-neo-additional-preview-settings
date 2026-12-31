@@ -29,3 +29,9 @@ Chrome tests used a local Gradio 4.40 fixture with the Forge canvas, synthetic i
 The default layout must stay close to Forge. Replace the permanent rows from [DEC-0004](DECISIONS.md) with a [caret and mode selector](javascript/input-controls.js) positioned after the existing tab navigation and an [output options menu](javascript/workspace.js) anchored to the gallery frame. The frame keeps the trigger available with output minimized. [Styles](style.css) show dimensions on hover. Keep the original tab indices, close the menu before the gallery on Escape and keep the thumbnail cap opt-in.
 
 Isolated Chrome sessions with Forge Neo 2.34 and Gradio 4.40 showed the previous rows added about 35 px on input and 46 px on output at 1920 px. The revised preview positions matched a baseline without either add-on at 1366, 1920 and 2560 px, with the existing Forge gallery preference held constant. Tested the input caret, mode selection, native tab indices, both output menus and restoring from minimized. Recheck with other themes and after changes to Forge markup.
+
+## DEC-0006 · 2026-12-30 · Keep maximized editors aligned to the viewport · Fixture tested
+
+Firefox 132 positioned the fixed ForgeCanvas editor relative to the [DEC-0005](DECISIONS.md#dec-0005--2026-12-19--preserve-stock-panel-positions--locally-tested) query container. In a panel offset by 80 px on each axis, the fullscreen origin was (80, 80). Move containment to the sibling [tab bar](style.css). Its 632 px and 608 px thresholds preserve the 680 px panel breakpoint after reserving 48 px or 72 px for controls. Revisit both thresholds if toolbar widths change.
+
+An isolated fixture using ForgeCanvas maximize and minimize at 1280 × 800 passed in Firefox 132, Chromium 131, WebKit 18.2 and Chrome 159. Checked viewport bounds, restored geometry and tab padding at 500, 680, 681 and 920 px with and without the visibility button. Live Forge was not restarted.
