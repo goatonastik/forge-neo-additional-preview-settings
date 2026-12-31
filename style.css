@@ -6,7 +6,7 @@
     clip-path: inset(100%);
 }
 #mode_img2img.npc-folded { position: relative; overflow: hidden; min-height: 0; }
-button.npc-fold, .npc-size button {
+.npc-size button {
     background: var(--button-secondary-background-fill);
     color: var(--button-secondary-text-color);
     border: 1px solid var(--border-color-primary);
@@ -15,7 +15,7 @@ button.npc-fold, .npc-size button {
     font-size: 13px;
     cursor: pointer;
 }
-button.npc-fold { align-self: flex-start; flex: none; }
+
 button.npc-resize {
     display: grid;
     place-items: center;
@@ -67,27 +67,44 @@ button.npc-resize:hover, button.npc-fold:hover, .npc-size button:hover {
     object-fit: contain !important;
 }
 
+/* Indexing of the original tab buttons must stay unchanged. */
+#mode_img2img { position: relative; --npc-space: 48px; }
+#mode_img2img:has(.npc-input-bar .npc-eye) { --npc-space: 72px; }
+#mode_img2img > .tab-nav {
+    max-width: calc(100% - var(--npc-space));
+    flex-wrap: nowrap;
+    overflow-x: auto;
+}
+#mode_img2img > .tab-nav button { flex-shrink: 0; white-space: nowrap; }
 .npc-input-bar {
+    position: absolute;
+    right: 0;
+    top: 2px;
     display: flex;
     align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-    min-height: 32px;
+    height: 26px;
+    z-index: 12;
 }
-.npc-input-bar select, button.npc-eye {
-    border-radius: 6px;
-    border: 1px solid var(--border-color-primary);
+.npc-input-bar label, button.npc-fold, button.npc-eye, button.npc-more {
+    display: grid;
+    place-items: center;
+    position: relative;
+    width: 23px;
+    height: 23px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
     color: var(--body-text-color);
-    background: var(--background-fill-primary);
     cursor: pointer;
-    font-size: 13px;
-    padding: 4px 7px;
-    min-height: 28px;
+    font-size: 16px;
+    line-height: 1;
 }
-.npc-input-bar select { appearance: auto; width: auto; }
-.npc-fold::before { content: "▾"; margin-right: 7px; }
+.npc-input-bar select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.npc-input-bar label:focus-within { outline: 2px solid var(--color-accent); }
+.npc-input-bar label:hover, button.npc-more:hover, button.npc-eye:hover { color: var(--color-accent); }
+.npc-fold::before { content: "▾"; }
 .npc-fold[aria-expanded="false"]::before { content: "▸"; }
-button.npc-eye { display: grid; place-items: center; padding: 3px 5px; }
 .npc-eye[aria-pressed="false"] .npc-cross { display: none; }
 .npc-eye[aria-pressed="true"] .npc-cross { stroke: #e45454; stroke-width: 2.5; }
 :is(#img2img_gallery, #txt2img_gallery) > .npc-eye { position: absolute; top: 5px; left: 5px; z-index: 301; }
@@ -177,7 +194,7 @@ button.npc-eye { display: grid; place-items: center; padding: 3px 5px; }
 [data-npc-output="Custom"] { width: min(100%,var(--npc-out-x)) !important; align-self: flex-start; }
 [data-npc-output="Minimal"] { --npc-out-y: 86px !important; }
 [data-npc-output="Minimal"] .image-button { height: 100% !important; }
-[data-npc-output] .thumbnails { max-width: var(--npc-count); overflow-x: auto; margin-inline: auto; }
+.npc-count [data-npc-output] .thumbnails { max-width: var(--npc-count); overflow-x: auto; margin-inline: auto; }
 .npc-thumb [data-npc-output] .thumbnails .thumbnail-item {
     width: var(--npc-thumb) !important; height: var(--npc-thumb) !important; flex: none;
 }
@@ -209,3 +226,53 @@ button.npc-eye { display: grid; place-items: center; padding: 3px 5px; }
 :is(.npc-private,.npc-away) :is(#mode_img2img,[data-npc-output],.npc-hover,.npc-pop,#lightboxModal) :is(img,canvas,video,.npc-layer),
 :is(.npc-private,.npc-away) :is(.npc-hover,#lightboxModal,.npc-pop),
 [data-npc-output].npc-concealed:not(.npc-revealed) .npc-layer { visibility:hidden !important; }
+
+.npc-frame { position: relative; }
+.npc-frame.npc-minimized { min-height: 28px; }
+.npc-frame > button.npc-more {
+    position: absolute;
+    z-index: 303;
+    top: 4px;
+    left: 4px;
+    background: var(--background-fill-primary);
+}
+.npc-frame:has(.npc-eye):not(.npc-minimized) > button.npc-more { left: 32px; }
+.npc-frame.npc-minimized > button.npc-more { width: auto; font-size: 13px; padding: 0 6px; }
+button.npc-more[hidden], .npc-tools[popover]:not(:popover-open), .npc-badge:empty { display: none !important; }
+.npc-tools[popover] {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    width: min(254px, 94vw);
+    box-sizing: border-box;
+    padding: 10px;
+    background: var(--background-fill-primary);
+    color: var(--body-text-color);
+    border: 1px solid var(--border-color-primary);
+    border-radius: 8px;
+    box-shadow: 0 4px 18px #0004;
+    max-height: 90vh;
+    overflow: auto;
+}
+.npc-tools[popover]:popover-open { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+.npc-tools[popover] select { grid-column: 1 / -1; width: 100%; }
+.npc-badge {
+    position: absolute;
+    z-index: 11;
+    pointer-events: none;
+    background: #111c;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 4px;
+    opacity: 0;
+}
+.npc-input-dim { right: 18px; top: 48px; }
+.npc-output-dim { bottom: 6px; left: 6px; }
+#mode_img2img:not(.npc-folded):hover > .npc-input-dim,
+[data-npc-output]:hover > .npc-output-dim { opacity: 1; }
+#mode_img2img { container-type: inline-size; }
+@container (max-width: 680px) {
+    #mode_img2img > .tab-nav button { padding-inline: 6px; }
+}
+.npc-input-bar label { overflow: hidden; }
+.npc-input-bar label select { min-width: 0; padding: 0; }

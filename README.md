@@ -4,12 +4,12 @@ Make room for generation controls and adjust image previews in Stable Diffusion 
 
 ## Input image
 
-Open **Settings → User Interface → Additional Preview Settings**, choose defaults and click **Apply settings**. Within img2img, use the caret to collapse or restore the editor. The selector beside it switches modes temporarily. Reloading restores the default unless Remember is enabled.
+Open **Settings → User Interface → Additional Preview Settings**, choose defaults and click **Apply settings**. Within img2img, use the caret to collapse or restore the editor. The **⋯** beside the caret switches modes temporarily. Reloading restores the default unless Remember is enabled.
 
 | Mode | Input area |
 | --- | --- |
 | Open | Normal Forge editor. This is the initial default. |
-| Minimized | Keeps the input bar and mode tabs visible. Batch stays accessible. |
+| Minimized | Keeps the caret and mode tabs visible. Batch stays accessible. |
 | Minimal | A 68 px strip accepts a dropped image file. The Forge canvas shows “Drop images here” when empty and a thumbnail when loaded. Switch to Open to edit or remove the image. |
 | Custom | Uses the specified X and Y in CSS pixels. Defaults to 512 × 320 with a 64 px minimum per axis. Width fits the available column. |
 
@@ -29,10 +29,10 @@ Each gallery remembers its dimensions in browser storage. **Reset** restores the
 
 ## Shortcuts and workspace
 
-The output toolbar, dimension badges, comparison and resize handles start enabled. Other automation and privacy options start off. For less scrolling, choose **After upload → Minimal**, enable hover enlargement, and turn on sticky generation controls. When Generate scrolls above the window, the dock forwards clicks to Forge's native actions.
+Use **⋯** in the upper left of the gallery for output options. The preview menus share existing space with the editor and gallery. Dimension badges and drag handles appear on hover. Other automation and privacy options start off. For less scrolling, choose **After upload → Minimal**, enable hover enlargement, and turn on sticky generation controls. When Generate scrolls above the window, the dock forwards clicks to Forge's native actions.
 
 - Drag the lower edge for height or the lower right corner for both dimensions. Custom widths fit within the current column. Use the divider to allocate more space. The swap option moves output to the left on wide screens.
-- Choose **Open**, **Minimized**, **Minimal**, **Custom** or **Fit** above output. Fit uses the remaining window height when activated. **Float** opens a movable preview inside the browser. Drag its header to move it and its corner to resize. Use the settings page to adjust thumbnail size and visible count or hide individual buttons.
+- Choose **Open**, **Minimized**, **Minimal**, **Custom** or **Fit** from the output menu. When minimized, click **▸ Output** and choose **Open** to restore. Fit uses the remaining window height when activated. **Float** opens a movable preview inside the browser. Drag its header to move it and its corner to resize. Use the settings page to adjust thumbnail size and visible count or hide individual buttons.
 - **Pin** keeps the selected output as a reference until unpinned or reloaded. **Previous** uses the image selected when the last generation started. **Input** uses the current source image, without brush strokes. Each tab has its own output references.
 - Pick a reference from **Compare** and drag the vertical line. Scroll to zoom, drag the image to pan, and double-click to reset. Synchronization links the two comparison layers. Choose **Compare** again to exit. Hold **C** for a temporary reference view. By default it uses the input, then a pin or previous output if no input is available.
 - Optional concealment covers intermediate images, window focus loss, and a global Alt shortcut. Hold-to-reveal keeps a hidden image concealed after release. Disable the hold option to resume click toggling. Concealment affects preview display only. It does not protect files, history, other extensions, or downloaded images.

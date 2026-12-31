@@ -20,6 +20,12 @@ Chrome fixture tests used ForgeCanvas, Gradio 4.40.0 and a synthetic 800 × 400 
 
 ## DEC-0004 · 2026-12-18 · Preview workspace, references and concealment · Fixture tested
 
-The [workspace module](javascript/workspace.js) adds automatic input shrinking, hover previews, a floating output mirror, native generation action shortcuts, comparison layers and browser layouts. Keep references in page memory and export only settings and layout data. Previous means the selected result at generation start. The comparison layers share transforms without changing the source editor. Preserve existing concealment on preset load. The user excluded blur.
+[DEC-0005](DECISIONS.md) replaces the permanent toolbar layout. The [workspace module](javascript/workspace.js) adds automatic input shrinking, hover previews, a floating output mirror, native generation action shortcuts, comparison layers and browser layouts. Keep references in page memory and export only settings and layout data. Previous means the selected result at generation start. The comparison layers share transforms without changing the source editor. Preserve existing concealment on preset load. The user excluded blur.
 
 Chrome tests used a local Gradio 4.40 fixture with the Forge canvas, synthetic images and simulated generation progress. Tested input and output drag sizing, compact and custom modes, sticky controls, reference selection, hold reveal, global hiding during typing, swapped columns, preset restoration and settings file round-trip. Live inference, other extensions and cross-install migration remain unverified. Revisit if Forge changes its progress nodes or gallery structure.
+
+## DEC-0005 · 2026-12-19 · Preserve stock panel positions · Locally tested
+
+The default layout must stay close to Forge. Replace the permanent rows from [DEC-0004](DECISIONS.md) with a [caret and mode selector](javascript/input-controls.js) positioned after the existing tab navigation and an [output options menu](javascript/workspace.js) anchored to the gallery frame. The frame keeps the trigger available with output minimized. [Styles](style.css) show dimensions on hover. Keep the original tab indices, close the menu before the gallery on Escape and keep the thumbnail cap opt-in.
+
+Isolated Chrome sessions with Forge Neo 2.34 and Gradio 4.40 showed the previous rows added about 35 px on input and 46 px on output at 1920 px. The revised preview positions matched a baseline without either add-on at 1366, 1920 and 2560 px, with the existing Forge gallery preference held constant. Tested the input caret, mode selection, native tab indices, both output menus and restoring from minimized. Recheck with other themes and after changes to Forge markup.

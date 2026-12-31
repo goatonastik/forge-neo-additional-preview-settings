@@ -116,13 +116,13 @@
     }
 
     function input(modes) {
-        let bar = modes.previousElementSibling;
-        if (!bar?.classList.contains("npc-input-bar")) {
-            // Forge counts buttons inside the tabs to determine the selected mode.
+        let bar = modes.querySelector(":scope > .npc-input-bar");
+        if (!bar) {
+            // Keep the original tab navigation first. Forge indexes its buttons by position.
             bar = document.createElement("div");
             bar.className = "npc-input-bar";
-            bar.innerHTML = '<button class="npc-fold" type="button" aria-controls="mode_img2img">Input image</button><select aria-label="Input preview size"><option>Open</option><option>Minimized</option><option>Minimal</option><option>Custom</option></select>';
-            modes.before(bar);
+            bar.innerHTML = '<button class="npc-fold" type="button" aria-controls="mode_img2img" aria-label="Toggle input image"></button><label title="Input preview size">⋯<select aria-label="Input preview size"><option>Open</option><option>Minimized</option><option>Minimal</option><option>Custom</option></select></label>';
+            modes.append(bar);
             const toggle = bar.querySelector("button");
             const select = bar.querySelector("select");
             select.onchange = () => {

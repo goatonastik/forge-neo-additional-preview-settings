@@ -53,7 +53,7 @@
             (i) => visible(i.closest(".tabitem")) && source(i),
         );
     function dimensions(el, img) {
-        text(el, opts.npc_badges && img?.naturalWidth ? img.naturalWidth + " Ã— " + img.naturalHeight : "");
+        text(el, opts.npc_badges && img?.naturalWidth ? img.naturalWidth + " × " + img.naturalHeight : "");
     }
     function snapshot() {
         return {
@@ -114,7 +114,7 @@
         }
     }
     function setupInput() {
-        badge = make(select.parentNode, "npc-badge");
+        badge = make(input, "npc-badge npc-input-dim");
         hover = document.createElement("img");
         hover.className = "npc-hover";
         document.body.append(hover);
@@ -181,11 +181,42 @@
             panel,
             "npc-tools",
             `<select aria-label="Output mode"><option>Open</option><option>Minimized</option><option>Minimal</option><option>Custom</option><option>Fit</option></select>
-    <span class="npc-badge"></span><button type="button">Float</button><button type="button">Pin</button>
+    <button type="button">Float</button><button type="button">Pin</button>
     <select aria-label="Compare with"><option>Compare</option><option>Input</option><option>Previous</option><option>Pinned</option></select>
-    <select aria-label="Layouts"><option>Layouts</option><option>Save asâ€¦</option><option>Deleteâ€¦</option></select>`,
+    <select aria-label="Layouts"><option>Layouts</option><option>Save as…</option><option>Delete…</option></select>`,
         );
-        panel.prepend(bar);
+        // Keep the menu outside the image button and out of the layout.
+        const frame = g.parentElement;
+        frame.classList.add("npc-frame");
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "npc-more";
+        trigger.title = "Output preview options";
+        trigger.setAttribute("aria-label", trigger.title);
+        trigger.textContent = "⋯";
+        frame.append(trigger);
+        const dimensionsLabel = make(g, "npc-badge npc-output-dim");
+        bar.popover = "auto";
+        bar.setAttribute("aria-label", trigger.title);
+        bar.setAttribute("role", "group");
+        trigger.popoverTargetElement = bar;
+        function positionMenu() {
+            if (!bar.matches(":popover-open")) return;
+            const box = trigger.getBoundingClientRect();
+            bar.style.left = clamp(box.left, 4, innerWidth - bar.offsetWidth - 4) + "px";
+            bar.style.top = clamp(box.bottom + 4, 4, innerHeight - bar.offsetHeight - 4) + "px";
+        }
+        bar.addEventListener("toggle", positionMenu);
+        bar.addEventListener("change", () => bar.hidePopover());
+        bar.addEventListener("click", e => { if (e.target.closest("button")) bar.hidePopover(); });
+        window.addEventListener("keydown", e => {
+            if (e.key === "Escape" && bar.matches(":popover-open")) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                bar.hidePopover();
+                trigger.focus();
+            }
+        }, true);
         const [mode, compare, preset] = bar.querySelectorAll("select");
         const [float, pin] = bar.querySelectorAll("button");
         const layer = make(g, "npc-layer", '<img draggable="false"><div><img draggable="false"></div><i></i>');
@@ -306,13 +337,17 @@
             const img = current(),
                 url = source(img);
             const tools = !!opts.npc_tools;
-            bar.hidden = !tools;
+            trigger.hidden = !tools || g.classList.contains("hidden");
+            if (trigger.hidden && bar.matches(":popover-open")) bar.hidePopover();
+            positionMenu();
             if (defaultMode !== opts.npc_output_mode) {
                 defaultMode = opts.npc_output_mode;
                 mode.value = defaultMode || "Open";
             }
             const m = tools ? mode.value : "Open";
             g.dataset.npcOutput = m;
+            frame.classList.toggle("npc-minimized", m === "Minimized" && !trigger.hidden);
+            text(trigger, m === "Minimized" ? "▸ Output" : "⋯");
             const next = [opts.npc_output_x, opts.npc_output_y].join(",");
             if (outputKey && outputKey !== next) size = null;
             outputKey = next;
@@ -361,7 +396,7 @@
                     };
                 });
             }
-            dimensions($(".npc-badge", bar), img);
+            dimensions(dimensionsLabel, img);
             const busy = !!$(".progressDiv", panel);
             if (busy && !running) {
                 if (opts.npc_compare) prior = url;
@@ -559,7 +594,7 @@
         const next = [opts.npc_input_x, opts.npc_input_y].join(",");
         if (dimensionsKey && dimensionsKey !== next) custom = null;
         dimensionsKey = next;
-        for (const k of ["drag", "live", "thumb", "hide_download", "hide_close", "hide_resize"]) {
+        for (const k of ["drag", "live", "thumb", "count", "hide_download", "hide_close", "hide_resize"]) {
             document.documentElement.classList.toggle("npc-" + k, !!opts["npc_" + k]);
         }
         if (!opts.npc_privacy_key || opts.npc_privacy_key === "Off") {

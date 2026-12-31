@@ -39,7 +39,7 @@ def register_settings():
     number("delay", "Hover delay (ms)", 350, 0, 3000)
 
     heading("Output")
-    flag("tools", "Show output toolbar with size modes, comparison and layouts", True)
+    flag("tools", "Show output options menu for sizing, comparison and layouts", True)
     choice("output_mode", "Default output preview", modes)
     number("output_x", "Custom output width (X, px)", 720, 200, 16384)
     number("output_y", "Custom output height (Y, px)", 600, 120, 16384)
